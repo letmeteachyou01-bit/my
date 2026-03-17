@@ -1,0 +1,685 @@
+<html lang="en" class="scroll-smooth dark"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Web Developer | Premium Website Design</title>
+<meta name="description" content="I design modern, fast, and responsive websites that bring you clients. Specializing in hotels, gyms, restaurants, and local brands.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; }
+.font-serif { font-family: 'Playfair Display', serif; }
+.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Grid Lines */
+.grid-lines {
+  position: fixed; inset: 0; width: 100%; max-width: 80rem; margin: 0 auto;
+  pointer-events: none; z-index: 5; display: flex; justify-content: space-between;
+  padding: 0 1.5rem; opacity: 0.15;
+}
+@media (min-width: 768px) { .grid-lines { padding: 0 3rem; } }
+.grid-line { width: 1px; height: 100%; background-color: currentColor; opacity: 0.1; }
+
+/* Animations */
+@keyframes cinematicEntrance {
+  0% { transform: scale(1.1); filter: blur(10px); opacity: 0; }
+  100% { transform: scale(1); filter: blur(0px); opacity: 1; }
+}
+.animate-cinematic { animation: cinematicEntrance 2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes slideUpFade {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slideUpFade 1s ease-out forwards; }
+@keyframes animationIn {
+  0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+.animate-on-scroll { opacity: 0; animation: animationIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-play-state: paused !important; }
+.animate-on-scroll.animate { animation-play-state: running !important; }
+
+@keyframes progressFill {
+  from { width: 0; }
+}
+.animate-progress { animation: progressFill 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+.delay-100{animation-delay:100ms}.delay-200{animation-delay:200ms}.delay-300{animation-delay:300ms}.delay-400{animation-delay:400ms}.delay-500{animation-delay:500ms}
+</style>
+<script>
+// Tailwind Config for Dark Mode
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {} }
+};
+
+// In-View Animation Logic
+(function () {
+  const once = true;
+  if (!window.__inViewIO) {
+    window.__inViewIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate");
+          if (once) window.__inViewIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+  }
+  window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+    document.querySelectorAll(selector).forEach((el) => {
+      window.__inViewIO.observe(el);
+    });
+  };
+  document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+})();
+
+// Dark/Light Mode Toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  html.classList.toggle('dark');
+  const icon = document.getElementById('theme-icon');
+  if (html.classList.contains('dark')) {
+    icon.setAttribute('icon', 'solar:moon-linear');
+  } else {
+    icon.setAttribute('icon', 'solar:sun-linear');
+  }
+}
+
+// Mobile Menu Toggle
+function toggleMenu() {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('hidden');
+  menu.classList.toggle('flex');
+}
+</script>
+</head>
+<body class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 w-full overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-50 relative transition-colors duration-500">
+  
+  <!-- Subtle Grain & Grid -->
+  <div class="fixed inset-0 z-[9999] pointer-events-none opacity-[0.03] dark:opacity-[0.04]" style="background-image:url('data:image/svg+xml,%3Csvg viewBox=\'0 0 400 400\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.8\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E');"></div>
+  <div class="grid-lines text-neutral-900 dark:text-white">
+    <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="fixed flex animate-slide-up [animation-delay:0.5s] z-50 opacity-0 pr-4 pl-4 top-6 right-0 left-0 justify-center">
+    <nav class="flex transition-all duration-300 bg-white/80 dark:bg-neutral-900/60 w-full max-w-5xl border-black/5 dark:border-white/10 border rounded-full pt-2 pr-6 pb-2 pl-2 shadow-2xl backdrop-blur-xl items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 pl-4 group">
+        <div class="w-8 h-8 rounded-full bg-neutral-900 dark:bg-white flex items-center justify-center text-white dark:text-black group-hover:scale-105 transition-transform">
+          <iconify-icon icon="solar:code-square-linear" width="18" stroke-width="1.5"></iconify-icon>
+        </div>
+        <span class="font-bricolage text-lg tracking-tight font-medium text-neutral-900 dark:text-white">
+          WebCraft
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-500 dark:text-white/60">
+        <a href="#about" class="hover:text-neutral-900 dark:hover:text-white transition-colors">About</a>
+        <a href="#services" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Services</a>
+        <a href="#portfolio" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Portfolio</a>
+        <a href="#testimonials" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Reviews</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" class="w-10 h-10 rounded-full flex items-center justify-center text-neutral-500 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+          <iconify-icon id="theme-icon" icon="solar:moon-linear" width="20" stroke-width="1.5"></iconify-icon>
+        </button>
+        <a href="#contact" class="hidden md:flex items-center justify-center px-5 py-2 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors">
+          Let's Talk
+        </a>
+        <button onclick="toggleMenu()" class="md:hidden relative w-10 h-10 rounded-full flex items-center justify-center text-neutral-500 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+          <iconify-icon icon="solar:hamburger-menu-linear" width="24" stroke-width="1.5"></iconify-icon>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-xl flex-col items-center justify-center gap-8 text-xl font-bricolage transition-colors">
+    <a href="#about" onclick="toggleMenu()" class="hover:text-emerald-500 transition-colors">About</a>
+    <a href="#services" onclick="toggleMenu()" class="hover:text-emerald-500 transition-colors">Services</a>
+    <a href="#portfolio" onclick="toggleMenu()" class="hover:text-emerald-500 transition-colors">Portfolio</a>
+    <a href="#testimonials" onclick="toggleMenu()" class="hover:text-emerald-500 transition-colors">Reviews</a>
+    <a href="#contact" onclick="toggleMenu()" class="px-6 py-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-lg">Contact Me</a>
+    <button onclick="toggleMenu()" class="absolute top-8 right-8 p-2 text-neutral-500 dark:text-white/50">
+      <iconify-icon icon="solar:close-circle-linear" width="32"></iconify-icon>
+    </button>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="relative w-full overflow-hidden flex flex-col justify-center min-h-screen">
+    <!-- Abstract Tech Background -->
+    <div class="absolute inset-0 z-0 bg-neutral-100 dark:bg-black transition-colors duration-500">
+      <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&amp;w=3840&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover animate-cinematic opacity-20 dark:opacity-40 mix-blend-luminosity" alt="Abstract Tech Workspace">
+      <div class="absolute inset-0 bg-gradient-to-t from-neutral-50 via-neutral-50/80 dark:from-neutral-950 dark:via-neutral-950/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-neutral-50/90 dark:from-neutral-950/90 to-transparent"></div>
+    </div>
+
+    <!-- Floating Badge -->
+    <div class="absolute top-32 left-6 md:left-12 z-20 animate-slide-up [animation-delay:1s] opacity-0">
+      <!-- <div class="px-4 py-2 rounded-full bg-white/50 dark:bg-black/40 backdrop-blur-md border border-black/10 dark:border-white/10 flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs font-mono tracking-wider uppercase text-neutral-600 dark:text-white/80">
+          Available for new projects
+        </span>
+      </div> -->
+    </div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-20">
+      <div class="md:col-span-8 relative">
+        <h1 class="font-bricolage leading-[1.1] tracking-tight font-medium">
+          <span class="block text-5xl md:text-7xl lg:text-8xl animate-slide-up [animation-delay:1.2s] opacity-0 text-neutral-900 dark:text-white drop-shadow-sm">
+            I Design Websites
+          </span>
+          <div class="flex items-baseline gap-4 mt-2 animate-slide-up [animation-delay:1.4s] opacity-0">
+            <span class="text-4xl md:text-6xl lg:text-7xl font-serif italic font-light text-neutral-500 dark:text-white/50">
+              That Bring You
+            </span>
+            <span class="text-5xl md:text-7xl lg:text-8xl text-emerald-600 dark:text-emerald-400">
+              Clients.
+            </span>
+          </div>
+        </h1>
+        
+        <p class="mt-8 text-lg md:text-xl text-neutral-600 dark:text-white/60 font-light leading-relaxed max-w-2xl animate-slide-up [animation-delay:1.6s] opacity-0">
+          I help hotels, gyms, restaurants, and local brands build a premium online presence. Get a fast, affordable, and mobile-responsive website tailored to grow your business.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4 animate-slide-up [animation-delay:1.8s] opacity-0">
+          <a href="#portfolio" class="px-8 py-4 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium hover:scale-105 transition-transform flex items-center gap-2">
+            View My Work
+            <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+          </a>
+          <a href="#contact" class="px-8 py-4 rounded-full bg-white/50 dark:bg-white/5 border border-black/10 dark:border-white/10 text-neutral-900 dark:text-white backdrop-blur-md font-medium hover:bg-white dark:hover:bg-white/10 transition-colors">
+            Contact Me
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <!-- <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-slide-up [animation-delay:2.2s] opacity-0">
+      <span class="text-[10px] uppercase tracking-widest text-neutral-400 dark:text-white/40">Scroll</span>
+      <div class="w-[1px] h-12 bg-gradient-to-b from-neutral-400 dark:from-white to-transparent"></div>
+    </div> -->
+  </header>
+
+  <!-- Divider -->
+  <div class="w-full py-12 flex items-center justify-center relative z-20 overflow-hidden">
+    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-black/5 dark:bg-white/10"></div>
+    <div class="relative bg-neutral-50 dark:bg-neutral-950 p-3 border border-black/5 dark:border-white/10 rounded-full flex items-center justify-center shadow-sm dark:shadow-2xl">
+      <iconify-icon icon="solar:user-circle-linear" width="20" class="text-emerald-500"></iconify-icon>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- Text Content -->
+        <div>
+          <div class="flex items-center gap-3 mb-6 animate-on-scroll">
+            <span class="w-8 h-[1px] bg-emerald-500"></span>
+            <span class="text-emerald-600 dark:text-emerald-500 text-xs font-mono uppercase tracking-widest">About Me</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bricolage font-medium mb-6 leading-tight animate-on-scroll text-neutral-900 dark:text-white">
+            Passionate about building <br>
+            <span class="text-neutral-400 dark:text-white/40 font-light">digital experiences.</span>
+          </h2>
+          <p class="text-neutral-600 dark:text-white/60 text-lg mb-8 leading-relaxed font-light animate-on-scroll delay-100">
+            I am a self-taught freelance web developer dedicated to helping local businesses thrive online. I believe a website shouldn't just look good—it should act as your best salesperson, working 24/7 to convert visitors into loyal customers.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex gap-4 group cursor-default animate-on-scroll delay-200">
+              <div class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center shrink-0 group-hover:bg-black/10 dark:group-hover:bg-white/10 transition-colors">
+                <iconify-icon icon="solar:rocket-linear" width="24" class="text-neutral-700 dark:text-white"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="text-xl font-medium mb-1 font-bricolage text-neutral-900 dark:text-white">Fast Delivery</h4>
+                <p class="text-sm text-neutral-500 dark:text-white/50">Streamlined processes to get your brand online quickly without sacrificing quality.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 group cursor-default animate-on-scroll delay-300">
+              <div class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center shrink-0 group-hover:bg-black/10 dark:group-hover:bg-white/10 transition-colors">
+                <iconify-icon icon="solar:devices-linear" width="24" class="text-neutral-700 dark:text-white"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="text-xl font-medium mb-1 font-bricolage text-neutral-900 dark:text-white">100% Mobile Responsive</h4>
+                <p class="text-sm text-neutral-500 dark:text-white/50">Flawless design across desktops, tablets, and smartphones.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Placeholder -->
+        <div class="relative lg:h-[600px] w-full rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 group animate-on-scroll h-[400px]">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 dark:opacity-60" alt="Developer Setup">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          
+          <div class="absolute bottom-6 left-6 right-6 bg-white/90 dark:bg-black/80 backdrop-blur-md p-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-4">
+             <div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-neutral-200 dark:border-white/20">
+               <!-- Placeholder Profile Image -->
+               <img src="https://i.ibb.co/tTz2CdrK/Screenshot-17-3-2026-93942-www-instagram-com.jpg" class="w-full h-full object-cover" alt="Profile">
+             </div>
+             <div>
+               <div class="text-sm font-medium text-neutral-900 dark:text-white">Shivam Singh</div>
+               <div class="text-xs text-neutral-500 dark:text-white/50"> Web Designer\Developer</div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="w-full py-12 flex items-center justify-center relative z-20 overflow-hidden">
+    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-black/5 dark:bg-white/10"></div>
+    <div class="relative bg-neutral-50 dark:bg-neutral-950 p-3 border border-black/5 dark:border-white/10 rounded-full flex items-center justify-center shadow-sm dark:shadow-2xl">
+      <iconify-icon icon="solar:layers-linear" width="20" class="text-emerald-500"></iconify-icon>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-emerald-600 dark:text-emerald-500 font-mono text-xs uppercase tracking-widest">Expertise</span>
+        <h2 class="text-4xl md:text-6xl font-bricolage font-medium mt-4 tracking-tight text-neutral-900 dark:text-white">
+          My Services
+        </h2>
+        <p class="mt-4 text-neutral-600 dark:text-white/50 max-w-2xl mx-auto font-light">Custom tailored solutions designed specifically for your industry to maximize engagement and sales.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service Card 1 -->
+        <div class="group relative bg-white/60 dark:bg-neutral-900/40 border border-black/5 dark:border-white/10 rounded-3xl p-8 hover:bg-white dark:hover:bg-neutral-900/60 transition-all duration-500 shadow-sm hover:shadow-xl dark:hover:border-white/20 backdrop-blur-sm animate-on-scroll">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-white/5 border border-emerald-100 dark:border-white/10 flex items-center justify-center mb-6 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-500/10 transition-all duration-500">
+            <iconify-icon icon="solar:city-linear" width="28"></iconify-icon>
+          </div>
+          <h3 class="text-2xl text-neutral-900 dark:text-white font-bricolage mb-3">Business Website</h3>
+          <p class="text-sm text-neutral-600 dark:text-white/50 leading-relaxed">Professional online presence for local businesses aiming to build trust and attract more clients.</p>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="group relative bg-white/60 dark:bg-neutral-900/40 border border-black/5 dark:border-white/10 rounded-3xl p-8 hover:bg-white dark:hover:bg-neutral-900/60 transition-all duration-500 shadow-sm hover:shadow-xl dark:hover:border-white/20 backdrop-blur-sm animate-on-scroll delay-100">
+          <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-white/5 border border-blue-100 dark:border-white/10 flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 group-hover:scale-110 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/10 transition-all duration-500">
+            <iconify-icon icon="solar:buildings-linear" width="28"></iconify-icon>
+          </div>
+          <h3 class="text-2xl text-neutral-900 dark:text-white font-bricolage mb-3">Hotel Booking</h3>
+          <p class="text-sm text-neutral-600 dark:text-white/50 leading-relaxed">Elegant designs integrated with direct booking systems to increase your direct reservations.</p>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="group relative bg-white/60 dark:bg-neutral-900/40 border border-black/5 dark:border-white/10 rounded-3xl p-8 hover:bg-white dark:hover:bg-neutral-900/60 transition-all duration-500 shadow-sm hover:shadow-xl dark:hover:border-white/20 backdrop-blur-sm animate-on-scroll delay-200">
+          <div class="w-14 h-14 rounded-2xl bg-orange-50 dark:bg-white/5 border border-orange-100 dark:border-white/10 flex items-center justify-center mb-6 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-100 dark:group-hover:bg-orange-500/10 transition-all duration-500">
+            <iconify-icon icon="solar:dumbbell-linear" width="28"></iconify-icon>
+          </div>
+          <h3 class="text-2xl text-neutral-900 dark:text-white font-bricolage mb-3">Gym &amp; Fitness</h3>
+          <p class="text-sm text-neutral-600 dark:text-white/50 leading-relaxed">High-energy websites with class schedules, membership sign-ups, and trainer profiles.</p>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="group relative bg-white/60 dark:bg-neutral-900/40 border border-black/5 dark:border-white/10 rounded-3xl p-8 hover:bg-white dark:hover:bg-neutral-900/60 transition-all duration-500 shadow-sm hover:shadow-xl dark:hover:border-white/20 backdrop-blur-sm animate-on-scroll">
+          <div class="w-14 h-14 rounded-2xl bg-red-50 dark:bg-white/5 border border-red-100 dark:border-white/10 flex items-center justify-center mb-6 text-red-600 dark:text-red-400 group-hover:scale-110 group-hover:bg-red-100 dark:group-hover:bg-red-500/10 transition-all duration-500">
+            <iconify-icon icon="solar:chef-hat-linear" width="28"></iconify-icon>
+          </div>
+          <h3 class="text-2xl text-neutral-900 dark:text-white font-bricolage mb-3">Restaurant Sites</h3>
+          <p class="text-sm text-neutral-600 dark:text-white/50 leading-relaxed">Mouth-watering digital menus, easy table reservations, and integrated online ordering.</p>
+        </div>
+
+        <!-- Service Card 5 -->
+        <div class="group relative bg-white/60 dark:bg-neutral-900/40 border border-black/5 dark:border-white/10 rounded-3xl p-8 hover:bg-white dark:hover:bg-neutral-900/60 transition-all duration-500 shadow-sm hover:shadow-xl dark:hover:border-white/20 backdrop-blur-sm animate-on-scroll delay-100">
+          <div class="w-14 h-14 rounded-2xl bg-purple-50 dark:bg-white/5 border border-purple-100 dark:border-white/10 flex items-center justify-center mb-6 text-purple-600 dark:text-purple-400 group-hover:scale-110 group-hover:bg-purple-100 dark:group-hover:bg-purple-500/10 transition-all duration-500">
+            <iconify-icon icon="solar:gallery-bold-duotone" width="28"></iconify-icon>
+          </div>
+          <h3 class="text-2xl text-neutral-900 dark:text-white font-bricolage mb-3">Personal Portfolios</h3>
+          <p class="text-sm text-neutral-600 dark:text-white/50 leading-relaxed">Showcase your work, art, or photography with minimalist, highly visual gallery layouts.</p>
+        </div>
+
+        <!-- Service Card 6 -->
+        <div class="group relative bg-white/60 dark:bg-neutral-900/40 border border-black/5 dark:border-white/10 rounded-3xl p-8 hover:bg-white dark:hover:bg-neutral-900/60 transition-all duration-500 shadow-sm hover:shadow-xl dark:hover:border-white/20 backdrop-blur-sm animate-on-scroll delay-200">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-white/5 border border-indigo-100 dark:border-white/10 flex items-center justify-center mb-6 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-500/10 transition-all duration-500">
+            <iconify-icon icon="solar:mouse-circle-linear" width="28"></iconify-icon>
+          </div>
+          <h3 class="text-2xl text-neutral-900 dark:text-white font-bricolage mb-3">Landing Pages</h3>
+          <p class="text-sm text-neutral-600 dark:text-white/50 leading-relaxed">Conversion-optimized single pages for ad campaigns, product launches, or event sign-ups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="w-full py-12 flex items-center justify-center relative z-20 overflow-hidden">
+    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-black/5 dark:bg-white/10"></div>
+    <div class="relative bg-neutral-50 dark:bg-neutral-950 p-3 border border-black/5 dark:border-white/10 rounded-full flex items-center justify-center shadow-sm dark:shadow-2xl">
+      <iconify-icon icon="solar:folder-with-files-linear" width="20" class="text-emerald-500"></iconify-icon>
+    </div>
+  </div>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Header & Filters -->
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div class="max-w-xl animate-on-scroll">
+          <h2 class="text-4xl md:text-6xl font-bricolage font-medium tracking-tight text-neutral-900 dark:text-white">
+            Selected <span class="text-neutral-400 dark:text-white/30 font-light">Works.</span>
+          </h2>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="relative group animate-on-scroll delay-100 overflow-x-auto hide-scrollbar max-w-full pb-2 md:pb-0">
+          <div class="relative flex items-center p-1.5 rounded-full bg-white dark:bg-neutral-900/90 border border-black/5 dark:border-white/10 backdrop-blur-xl shadow-sm dark:shadow-2xl whitespace-nowrap">
+            <button onclick="filterPortfolio('all')" id="btn-all" class="port-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 shadow-md">All</button>
+            <button onclick="filterPortfolio('hotel')" id="btn-hotel" class="port-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-500 dark:text-white/50 hover:text-neutral-900 dark:hover:text-white">Hotel</button>
+            <button onclick="filterPortfolio('gym')" id="btn-gym" class="port-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-500 dark:text-white/50 hover:text-neutral-900 dark:hover:text-white">Gym</button>
+            <button onclick="filterPortfolio('restaurant')" id="btn-restaurant" class="port-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-500 dark:text-white/50 hover:text-neutral-900 dark:hover:text-white">Restaurant</button>
+            <button onclick="filterPortfolio('business')" id="btn-business" class="port-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-500 dark:text-white/50 hover:text-neutral-900 dark:hover:text-white">Business</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Grid Container -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-500 min-h-[400px]">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="w-full py-12 flex items-center justify-center relative z-20 overflow-hidden">
+    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-black/5 dark:bg-white/10"></div>
+    <div class="relative bg-neutral-50 dark:bg-neutral-950 p-3 border border-black/5 dark:border-white/10 rounded-full flex items-center justify-center shadow-sm dark:shadow-2xl">
+      <iconify-icon icon="solar:chart-square-linear" width="20" class="text-emerald-500"></iconify-icon>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h3 class="text-3xl md:text-5xl font-bricolage font-light text-neutral-900 dark:text-white mb-4 tracking-tight">
+          Technical Arsenal
+        </h3>
+        <p class="text-neutral-500 dark:text-white/50">
+          The tools and technologies I use to bring ideas to life.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <!-- Skill Item -->
+        <div class="animate-on-scroll">
+          <div class="flex justify-between text-sm mb-2 font-medium">
+            <span class="text-neutral-800 dark:text-white">HTML / CSS / Tailwind</span>
+            <span class="text-neutral-500 dark:text-white/50 font-mono">95%</span>
+          </div>
+          <div class="w-full h-3 bg-black/5 dark:bg-white/5 rounded-full overflow-hidden border border-black/5 dark:border-white/5">
+            <div class="h-full bg-emerald-500 rounded-full w-[95%]"></div>
+          </div>
+        </div>
+        
+        <!-- Skill Item -->
+        <div class="animate-on-scroll delay-100">
+          <div class="flex justify-between text-sm mb-2 font-medium">
+            <span class="text-neutral-800 dark:text-white">JavaScript / React</span>
+            <span class="text-neutral-500 dark:text-white/50 font-mono">85%</span>
+          </div>
+          <div class="w-full h-3 bg-black/5 dark:bg-white/5 rounded-full overflow-hidden border border-black/5 dark:border-white/5">
+            <div class="h-full bg-emerald-500 rounded-full w-[85%]"></div>
+          </div>
+        </div>
+
+        <!-- Skill Item -->
+        <div class="animate-on-scroll delay-200">
+          <div class="flex justify-between text-sm mb-2 font-medium">
+            <span class="text-neutral-800 dark:text-white">Responsive Design</span>
+            <span class="text-neutral-500 dark:text-white/50 font-mono">98%</span>
+          </div>
+          <div class="w-full h-3 bg-black/5 dark:bg-white/5 rounded-full overflow-hidden border border-black/5 dark:border-white/5">
+            <div class="h-full bg-emerald-500 rounded-full w-[98%]"></div>
+          </div>
+        </div>
+
+        <!-- Skill Item -->
+        <div class="animate-on-scroll delay-300">
+          <div class="flex justify-between text-sm mb-2 font-medium">
+            <span class="text-neutral-800 dark:text-white">UI/UX Design</span>
+            <span class="text-neutral-500 dark:text-white/50 font-mono">90%</span>
+          </div>
+          <div class="w-full h-3 bg-black/5 dark:bg-white/5 rounded-full overflow-hidden border border-black/5 dark:border-white/5">
+            <div class="h-full bg-emerald-500 rounded-full w-[90%]"></div>
+          </div>
+        </div>
+
+        <!-- Skill Item -->
+        <div class="animate-on-scroll delay-400">
+          <div class="flex justify-between text-sm mb-2 font-medium">
+            <span class="text-neutral-800 dark:text-white">Website Speed Optimization</span>
+            <span class="text-neutral-500 dark:text-white/50 font-mono">92%</span>
+          </div>
+          <div class="w-full h-3 bg-black/5 dark:bg-white/5 rounded-full overflow-hidden border border-black/5 dark:border-white/5">
+            <div class="h-full bg-emerald-500 rounded-full w-[92%]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-24 bg-neutral-100/50 dark:bg-neutral-900/20 border-y border-black/5 dark:border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="text-4xl md:text-5xl font-bricolage font-medium tracking-tight text-neutral-900 dark:text-white">
+          Client Feedback
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Testimonial 1 -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-neutral-900 border border-black/5 dark:border-white/10 shadow-sm animate-on-scroll">
+          <div class="flex gap-1 text-emerald-500 mb-6">
+            <iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon>
+          </div>
+          <p class="text-neutral-600 dark:text-white/70 italic mb-8 font-serif leading-relaxed">
+            "The website completely changed how we receive bookings. The modern design elevated our brand instantly. Highly recommended!"
+          </p>
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&amp;w=150&amp;auto=format&amp;fit=crop" class="w-12 h-12 rounded-full object-cover border border-neutral-200 dark:border-white/10" alt="Client">
+            <div>
+              <div class="font-medium text-neutral-900 dark:text-white text-sm">Rehan Ali</div>
+              <div class="text-xs text-neutral-500 dark:text-white/40">Boutique Hotel Manager</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-neutral-900 border border-black/5 dark:border-white/10 shadow-sm animate-on-scroll delay-100">
+          <div class="flex gap-1 text-emerald-500 mb-6">
+            <iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon>
+          </div>
+          <p class="text-neutral-600 dark:text-white/70 italic mb-8 font-serif leading-relaxed">
+            "Our gym memberships went up by 30% after launching the new site. Fast delivery and perfect mobile responsiveness."
+          </p>
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&amp;w=150&amp;auto=format&amp;fit=crop" class="w-12 h-12 rounded-full object-cover border border-neutral-200 dark:border-white/10" alt="Client">
+            <div>
+              <div class="font-medium text-neutral-900 dark:text-white text-sm">Raj Singh</div>
+              <div class="text-xs text-neutral-500 dark:text-white/40">Core Fitness</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-neutral-900 border border-black/5 dark:border-white/10 shadow-sm animate-on-scroll delay-200">
+          <div class="flex gap-1 text-emerald-500 mb-6">
+            <iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-bold" width="18"></iconify-icon><iconify-icon icon="solar:star-half-bold" width="18"></iconify-icon>
+          </div>
+          <p class="text-neutral-600 dark:text-white/70 italic mb-8 font-serif leading-relaxed">
+            "Integrated our online menu flawlessly. Customers love the new reservation system. Great communication throughout the project."
+          </p>
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&amp;w=150&amp;auto=format&amp;fit=crop" class="w-12 h-12 rounded-full object-cover border border-neutral-200 dark:border-white/10" alt="Client">
+            <div>
+              <div class="font-medium text-neutral-900 dark:text-white text-sm">David Chen</div>
+              <div class="text-xs text-neutral-500 dark:text-white/40">Urban Spice Restaurant</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+        
+        <div class="animate-on-scroll">
+          <h2 class="text-4xl md:text-6xl font-bricolage font-medium tracking-tight text-neutral-900 dark:text-white mb-6">
+            Let's build <br><span class="text-neutral-400 dark:text-white/40 font-light">something great.</span>
+          </h2>
+          <p class="text-neutral-600 dark:text-white/60 mb-10 font-light">
+            Ready to elevate your business? Drop me a message and I'll get back to you within 24 hours to discuss your project.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-neutral-700 dark:text-white">
+                <iconify-icon icon="solar:letter-linear" width="20"></iconify-icon>
+              </div>
+              <div>
+                <div class="text-xs text-neutral-500 dark:text-white/40 uppercase tracking-wider mb-1">Email</div>
+                <div class="text-neutral-900 dark:text-white font-medium">letmeteachyou01@gmail.com</div>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-neutral-700 dark:text-white">
+                <iconify-icon icon="solar:map-point-linear" width="20"></iconify-icon>
+              </div>
+              <div>
+                <div class="text-xs text-neutral-500 dark:text-white/40 uppercase tracking-wider mb-1">Location</div>
+                <div class="text-neutral-900 dark:text-white font-medium">Kanpur city India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-3xl p-8 animate-on-scroll delay-100 shadow-xl">
+          <form action="mailto:letmeteachyou01@gmail.com" method="post" enctype="text/plain" class="flex flex-col gap-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-neutral-500 dark:text-white/50 mb-2 pl-2">Name</label>
+              <input type="text" name="name" placeholder="John Doe" required="" class="w-full bg-white dark:bg-black/20 border border-black/10 dark:border-white/10 rounded-xl px-4 py-3 text-neutral-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-neutral-400 dark:placeholder:text-white/20">
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-neutral-500 dark:text-white/50 mb-2 pl-2">Service Needed</label>
+              <input type="text" name="service" placeholder="E.g. Restaurant Website" class="w-full bg-white dark:bg-black/20 border border-black/10 dark:border-white/10 rounded-xl px-4 py-3 text-neutral-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-neutral-400 dark:placeholder:text-white/20">
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-neutral-500 dark:text-white/50 mb-2 pl-2">Message</label>
+              <textarea name="message" rows="4" placeholder="Tell me about your project..." required="" class="w-full bg-white dark:bg-black/20 border border-black/10 dark:border-white/10 rounded-xl px-4 py-3 text-neutral-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors resize-none placeholder:text-neutral-400 dark:placeholder:text-white/20"></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 mt-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-xl font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors flex justify-center items-center gap-2">
+              Send Message
+              <iconify-icon icon="solar:plain-2-linear" width="20"></iconify-icon>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-black/5 dark:border-white/5 py-12 text-center text-sm text-neutral-500 dark:text-white/40">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2 font-bricolage text-neutral-900 dark:text-white font-medium">
+        <iconify-icon icon="solar:code-square-linear" width="18"></iconify-icon> WebCraft
+      </div>
+      <div class="flex gap-6">
+        <a href="https://www.instagram.com/codeandcrown_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Instagram</a>
+        <a href="https://wa.me/917388275761" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Whatsapp</a>
+      </div>
+      <div>
+        © 2026. Designed by Shivam Singh.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/917388275761" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center text-white shadow-xl hover:scale-110 transition-transform hover:shadow-emerald-500/30">
+    <iconify-icon icon="ic:baseline-whatsapp" width="32"></iconify-icon>
+  </a>
+
+  <!-- Portfolio JS Logic -->
+  <script>
+    const projects = [
+      { id: 1, title: 'Luxe Stay Resort', category: 'hotel', img: 'https://i.ibb.co/Q7GMhWxB/respitt.jpg', desc: 'Premium booking platform with integrated room selection.' },
+      { id: 2, title: 'IronCore Fitness', category: 'gym', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop', desc: 'High-energy site with membership portals and class schedules.' },
+      { id: 3, title: 'Urban Spice', category: 'restaurant', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop', desc: 'Modern dining experience with online reservations and menus.' },
+      { id: 4, title: 'Apex Agency', category: 'business', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop', desc: 'Corporate presence designed for lead generation.' },
+      { id: 5, title: 'SeaBreeze Villas', category: 'hotel', img: 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=800&auto=format&fit=crop', desc: 'Boutique villa rentals with calendar sync.' },
+      { id: 6, title: 'CrossFit Vault', category: 'gym', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop', desc: 'Aggressive styling with trainer profiles and video integration.' }
+    ];
+
+    function renderProjects(data) {
+      const grid = document.getElementById('portfolio-grid');
+      grid.innerHTML = data.map((p, index) => `
+        <div class="group relative rounded-[2rem] overflow-hidden bg-white dark:bg-neutral-900 border border-black/5 dark:border-white/10 shadow-sm hover:shadow-xl hover:border-black/10 dark:hover:border-white/20 transition-all duration-500 animate-on-scroll delay-${(index % 3) * 100}">
+          <div class="relative h-60 overflow-hidden">
+            <img src="${p.img}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="${p.title}">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 bg-white/90 dark:bg-black/50 backdrop-blur-md border border-black/5 dark:border-white/10 rounded-full text-[10px] uppercase tracking-widest text-neutral-900 dark:text-white capitalize">${p.category}</span>
+            </div>
+          </div>
+          <div class="p-6 relative z-10">
+            <h3 class="text-2xl font-bricolage font-medium text-neutral-900 dark:text-white mb-2">${p.title}</h3>
+            <p class="text-sm text-neutral-500 dark:text-white/50 mb-6">${p.desc}</p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">
+              Live Preview <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      `).join('');
+      
+      // Re-init animations for newly added elements
+      if(window.initInViewAnimations) window.initInViewAnimations();
+    }
+
+    function filterPortfolio(category) {
+      // Update Buttons
+      document.querySelectorAll('.port-filter-btn').forEach(btn => {
+        btn.className = "port-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-neutral-500 dark:text-white/50 hover:text-neutral-900 dark:hover:text-white";
+      });
+      document.getElementById('btn-' + category).className = "port-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 shadow-md";
+
+      // Filter Data & Render
+      const filtered = category === 'all' ? projects : projects.filter(p => p.category === category);
+      
+      const grid = document.getElementById('portfolio-grid');
+      grid.style.opacity = '0';
+      grid.style.transform = 'translateY(10px)';
+      
+      setTimeout(() => {
+        renderProjects(filtered);
+        grid.style.opacity = '1';
+        grid.style.transform = 'translateY(0)';
+      }, 300);
+    }
+
+    // Initial Render
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProjects(projects);
+    });
+  </script>
+
+</body></html>
